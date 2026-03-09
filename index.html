@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron Table — Fine Dining Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE6D6;
+    --brown-deep: #1C1008;
+    --brown-mid: #3D2B1F;
+    --brown-warm: #6B4226;
+    --gold: #C9963A;
+    --gold-light: #E8B96A;
+    --gold-pale: #F3D99A;
+    --white: #FDFAF5;
+    --text-body: #4A3728;
+    --text-light: #7A6558;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── TYPOGRAPHY ── */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(28, 16, 8, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 40px rgba(0,0,0,0.3);
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 3px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(253,250,245,0.8);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-reserve {
+    background: var(--gold);
+    color: var(--brown-deep) !important;
+    padding: 10px 24px;
+    font-weight: 500 !important;
+    transition: background 0.3s !important;
+  }
+  .nav-reserve:hover { background: var(--gold-light) !important; }
+  .nav-reserve::after { display: none !important; }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: 0.3s; }
+
+  /* ── HERO ── */
+  #home {
+    height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800') center/cover no-repeat;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(28,16,8,0.78) 0%, rgba(28,16,8,0.45) 60%, rgba(61,43,31,0.6) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; color: var(--white);
+    padding: 0 20px;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 24px; opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-size: clamp(4rem, 10vw, 8.5rem);
+    font-weight: 300; line-height: 0.95;
+    letter-spacing: -1px; margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 1s 0.6s forwards;
+  }
+  .hero-title em { color: var(--gold-light); font-style: italic; }
+  .hero-tagline {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 300; color: rgba(253,250,245,0.75);
+    letter-spacing: 1px; margin-bottom: 48px;
+    opacity: 0; animation: fadeUp 1s 0.9s forwards;
+  }
+  .hero-cta {
+    opacity: 0; animation: fadeUp 1s 1.2s forwards;
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--brown-deep);
+    padding: 16px 44px;
+    font-size: 0.78rem; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 500; text-decoration: none;
+    transition: all 0.3s; display: inline-block;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,150,58,0.35); }
+  .btn-outline {
+    border: 1px solid rgba(253,250,245,0.4);
+    color: var(--white);
+    padding: 16px 44px;
+    font-size: 0.78rem; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 400; text-decoration: none;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    color: rgba(253,250,245,0.4); font-size: 0.65rem; letter-spacing: 3px;
+    text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    animation: pulse 2s infinite;
+  }
+  .hero-scroll::after {
+    content: ''; width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(253,250,245,0.4), transparent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 120px 5%; }
+  .section-eyebrow {
+    font-size: 0.68rem; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px; display: block;
+  }
+  .section-title {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--brown-deep);
+    margin-bottom: 24px;
+  }
+  .section-subtitle {
+    font-size: 1rem; color: var(--text-light);
+    font-weight: 300; line-height: 1.8;
+    max-width: 560px;
+  }
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 24px 0;
+  }
+  .text-center { text-align: center; }
+  .text-center .section-subtitle { margin: 0 auto; }
+  .text-center .divider { margin: 24px auto; }
+
+  /* ── INTRO ── */
+  #intro { background: var(--brown-deep); padding: 100px 5%; }
+  .intro-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .intro-image-wrap { position: relative; }
+  .intro-image-wrap img {
+    width: 100%; height: 520px; object-fit: cover;
+    filter: brightness(0.9);
+  }
+  .intro-image-badge {
+    position: absolute; bottom: -28px; right: -28px;
+    width: 130px; height: 130px; border-radius: 50%;
+    background: var(--gold); display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .intro-image-badge .year { font-size: 2rem; color: var(--brown-deep); font-weight: 600; line-height: 1; }
+  .intro-image-badge .est { font-size: 0.6rem; letter-spacing: 2px; color: var(--brown-deep); text-transform: uppercase; }
+  .intro-text .section-eyebrow { color: var(--gold-light); }
+  .intro-text .section-title { color: var(--white); }
+  .intro-text .section-subtitle { color: rgba(253,250,245,0.6); max-width: 480px; }
+  .intro-stats {
+    display: flex; gap: 48px; margin-top: 48px;
+    border-top: 1px solid rgba(253,250,245,0.1);
+    padding-top: 40px;
+  }
+  .stat-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; color: var(--gold); font-weight: 300; line-height: 1;
+  }
+  .stat-item .label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(253,250,245,0.4); margin-top: 6px; }
+
+  /* ── FEATURED DISHES ── */
+  #featured { background: var(--cream); }
+  .dishes-header { text-align: center; margin-bottom: 72px; }
+  .dishes-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px; max-width: 1200px; margin: 0 auto;
+  }
+  .dish-card {
+    background: var(--white); overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+  }
+  .dish-card:hover { transform: translateY(-8px); box-shadow: 0 32px 64px rgba(28,16,8,0.15); }
+  .dish-card-img { position: relative; overflow: hidden; height: 280px; }
+  .dish-card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .dish-card:hover .dish-card-img img { transform: scale(1.08); }
+  .dish-tag {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--gold); color: var(--brown-deep);
+    font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 12px; font-weight: 500;
+  }
+  .dish-card-body { padding: 28px 28px 32px; }
+  .dish-card-body h3 {
+    font-size: 1.5rem; color: var(--brown-deep);
+    margin-bottom: 10px; font-weight: 400;
+  }
+  .dish-card-body p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; margin-bottom: 18px; }
+  .dish-card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--cream-dark); padding-top: 18px;
+  }
+  .dish-price { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold); }
+  .dish-more {
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-light); text-decoration: none; transition: color 0.3s;
+  }
+  .dish-more:hover { color: var(--gold); }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--cream-dark); }
+  .reviews-header { text-align: center; margin-bottom: 72px; }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; max-width: 1200px; margin: 0 auto 60px;
+  }
+  .review-card {
+    background: var(--white); padding: 40px 36px;
+    position: relative;
+  }
+  .review-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: var(--gold); opacity: 0.2;
+    position: absolute; top: 12px; left: 28px; line-height: 1;
+  }
+  .stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 18px; letter-spacing: 2px; }
+  .review-text {
+    font-size: 0.93rem; line-height: 1.8; color: var(--text-body);
+    margin-bottom: 24px; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+  }
+  .reviewer { display: flex; align-items: center; gap: 14px; }
+  .reviewer img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .reviewer-info .name { font-size: 0.82rem; font-weight: 500; color: var(--brown-deep); }
+  .reviewer-info .date { font-size: 0.72rem; color: var(--text-light); margin-top: 2px; }
+
+  /* ── CTA BANNER ── */
+  #cta-banner {
+    background: var(--brown-deep); padding: 100px 5%;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  #cta-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400') center/cover;
+    opacity: 0.07;
+  }
+  .cta-content { position: relative; z-index: 2; }
+  .cta-content .section-title { color: var(--white); font-size: clamp(2.5rem, 5vw, 4.5rem); }
+  .cta-content .section-subtitle { color: rgba(253,250,245,0.6); margin: 0 auto 48px; }
+
+  /* ── MENU PAGE ── */
+  #menu { background: var(--white); }
+  .menu-header { text-align: center; margin-bottom: 80px; }
+  .menu-tabs {
+    display: flex; gap: 0; justify-content: center;
+    margin-bottom: 64px; flex-wrap: wrap;
+  }
+  .menu-tab {
+    padding: 14px 36px; font-size: 0.72rem; letter-spacing: 2px;
+    text-transform: uppercase; border: 1px solid var(--cream-dark);
+    background: transparent; cursor: pointer; transition: all 0.3s;
+    color: var(--text-light); font-family: 'Jost', sans-serif;
+    margin-left: -1px;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--gold); color: var(--brown-deep);
+    border-color: var(--gold); z-index: 1;
+  }
+  .menu-section { display: none; max-width: 900px; margin: 0 auto; }
+  .menu-section.active { display: block; }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: start;
+    padding: 28px 0; border-bottom: 1px solid var(--cream-dark);
+    gap: 24px;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item-img { width: 80px; height: 80px; object-fit: cover; flex-shrink: 0; }
+  .menu-item-info { flex: 1; }
+  .menu-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--brown-deep); margin-bottom: 6px; }
+  .menu-item-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
+  .menu-item-dietary { display: flex; gap: 6px; margin-top: 8px; }
+  .badge-v { background: #d4edda; color: #1d5c2e; font-size: 0.6rem; padding: 2px 8px; letter-spacing: 1px; text-transform: uppercase; }
+  .badge-s { background: #fde8d0; color: #7a3200; font-size: 0.6rem; padding: 2px 8px; letter-spacing: 1px; text-transform: uppercase; }
+  .menu-item-price { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold); flex-shrink: 0; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+  .about-story {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; max-width: 1200px;
+    margin: 0 auto 100px;
+  }
+  .about-story img { width: 100%; height: 500px; object-fit: cover; }
+  .chef-section { background: var(--brown-deep); padding: 80px 5%; }
+  .chef-grid {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 80px; align-items: center; max-width: 1000px; margin: 0 auto;
+  }
+  .chef-photo { width: 320px; height: 400px; object-fit: cover; }
+  .chef-text .section-title { color: var(--white); }
+  .chef-text .section-eyebrow { color: var(--gold-light); }
+  .chef-text p { color: rgba(253,250,245,0.65); line-height: 1.9; margin-bottom: 20px; font-size: 0.92rem; }
+  .chef-signature { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold); font-style: italic; margin-top: 20px; }
+  .interior-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; max-width: 100%; margin-top: 80px;
+  }
+  .interior-grid img { width: 100%; height: 280px; object-fit: cover; transition: transform 0.4s; }
+  .interior-grid img:hover { transform: scale(1.03); z-index: 2; position: relative; }
+
+  /* ── RESERVATION ── */
+  #reservation { background: var(--brown-deep); }
+  .res-wrap { max-width: 800px; margin: 0 auto; }
+  .res-header { text-align: center; margin-bottom: 64px; }
+  .res-header .section-title { color: var(--white); }
+  .res-header .section-subtitle { color: rgba(253,250,245,0.55); }
+  .res-form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group.full { grid-column: 1/-1; }
+  .form-group label {
+    font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(253,250,245,0.06);
+    border: 1px solid rgba(253,250,245,0.15);
+    padding: 14px 18px; color: var(--white);
+    font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.3s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .form-group select option { background: var(--brown-deep); color: var(--white); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(253,250,245,0.3); }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { grid-column: 1/-1; margin-top: 16px; }
+  .form-submit button {
+    width: 100%; padding: 18px; background: var(--gold);
+    color: var(--brown-deep); border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 3px; text-transform: uppercase; font-weight: 500;
+    transition: all 0.3s;
+  }
+  .form-submit button:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--cream-dark); }
+  .gallery-header { text-align: center; margin-bottom: 60px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 12px; max-width: 1400px; margin: 0 auto;
+  }
+  .gallery-item { overflow: hidden; cursor: pointer; }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; min-height: 220px; transition: transform 0.5s; }
+  .gallery-item.tall img { min-height: 452px; }
+  .gallery-item.wide img { min-height: 220px; }
+  .gallery-item:hover img { transform: scale(1.06); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; max-width: 1200px; margin: 0 auto;
+  }
+  .contact-info .section-title { margin-bottom: 40px; }
+  .contact-detail {
+    display: flex; gap: 18px; margin-bottom: 32px; align-items: start;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; background: var(--cream-dark);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 0.9rem; flex-shrink: 0;
+  }
+  .contact-detail-text strong { display: block; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .contact-detail-text p { color: var(--text-body); font-size: 0.9rem; line-height: 1.7; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-top: 8px; }
+  .hours-grid span { font-size: 0.82rem; color: var(--text-light); }
+  .hours-grid strong { font-size: 0.82rem; color: var(--text-body); text-align: right; }
+  .map-wrap { height: 100%; min-height: 400px; }
+  .map-wrap iframe { width: 100%; height: 100%; min-height: 400px; border: none; filter: sepia(20%) contrast(0.95); }
+
+  /* ── FOOTER ── */
+  footer { background: #110b04; padding: 80px 5% 36px; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 64px; max-width: 1200px; margin: 0 auto 64px;
+  }
+  .footer-brand .logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+    color: var(--white); font-weight: 300; letter-spacing: 3px; margin-bottom: 16px; display: block;
+  }
+  .footer-brand .logo span { color: var(--gold); }
+  .footer-brand p { font-size: 0.85rem; color: rgba(253,250,245,0.4); line-height: 1.8; margin-bottom: 28px; max-width: 260px; }
+  .social-links { display: flex; gap: 14px; }
+  .social-link {
+    width: 36px; height: 36px; border: 1px solid rgba(253,250,245,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(253,250,245,0.5); font-size: 0.8rem; transition: all 0.3s;
+    text-decoration: none;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px; font-family: 'Jost', sans-serif; font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a { font-size: 0.85rem; color: rgba(253,250,245,0.45); text-decoration: none; transition: color 0.3s; letter-spacing: 0.5px; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .newsletter-form { display: flex; margin-top: 8px; }
+  .newsletter-form input {
+    flex: 1; padding: 12px 16px; background: rgba(253,250,245,0.06);
+    border: 1px solid rgba(253,250,245,0.12); border-right: none;
+    color: var(--white); font-family: 'Jost', sans-serif; font-size: 0.82rem;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: rgba(253,250,245,0.25); }
+  .newsletter-form button {
+    padding: 12px 16px; background: var(--gold); border: none;
+    color: var(--brown-deep); cursor: pointer; transition: background 0.3s; font-size: 0.8rem;
+  }
+  .newsletter-form button:hover { background: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(253,250,245,0.08);
+    padding-top: 32px; max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+    gap: 16px;
+  }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(253,250,245,0.25); letter-spacing: 0.5px; }
+
+  /* ── FLOATING BUTTONS ── */
+  .float-reserve {
+    position: fixed; bottom: 90px; right: 28px; z-index: 999;
+    background: var(--gold); color: var(--brown-deep);
+    padding: 14px 24px; font-size: 0.7rem; letter-spacing: 2px;
+    text-transform: uppercase; font-weight: 500; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(201,150,58,0.4);
+    transition: all 0.3s; transform: rotate(-90deg); transform-origin: right center;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .float-reserve:hover { background: var(--gold-light); box-shadow: 0 12px 32px rgba(201,150,58,0.5); }
+  .float-whatsapp {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 52px; height: 52px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1.3rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: all 0.3s;
+  }
+  .float-whatsapp:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(37,211,102,0.5); }
+
+  /* ── MOBILE NAV OVERLAY ── */
+  .nav-overlay {
+    display: none; position: fixed; inset: 0; background: var(--brown-deep);
+    z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  }
+  .nav-overlay.open { display: flex; }
+  .nav-overlay a { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--white); text-decoration: none; font-weight: 300; transition: color 0.3s; }
+  .nav-overlay a:hover { color: var(--gold); }
+  .overlay-close {
+    position: absolute; top: 24px; right: 28px;
+    font-size: 1.5rem; color: rgba(253,250,245,0.5);
+    background: none; border: none; cursor: pointer;
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .dishes-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .interior-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-story { grid-template-columns: 1fr; gap: 40px; }
+    .chef-grid { grid-template-columns: 1fr; }
+    .chef-photo { width: 100%; height: 320px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.tall { grid-row: span 1; }
+    .gallery-item.wide { grid-column: span 2; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+    .intro-image-badge { right: 0; }
+    .dishes-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .res-form { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .interior-grid { grid-template-columns: 1fr 1fr; }
+    .intro-stats { gap: 28px; }
+    .float-reserve { display: none; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 80px 5%; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item.wide { grid-column: span 1; }
+    .interior-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">Saffron <span>Table</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#reservation" class="nav-reserve">Reserve</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV OVERLAY -->
+<div class="nav-overlay" id="navOverlay">
+  <button class="overlay-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#reservation" onclick="toggleMenu()">Reserve a Table</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Fine Dining · Mumbai, India</p>
+    <h1 class="hero-title">Saffron <em>Table</em></h1>
+    <p class="hero-tagline">Where ancient spice meets modern refinement</p>
+    <div class="hero-cta">
+      <a href="#reservation" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-outline">Explore Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span></div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-grid">
+    <div class="intro-image-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900" alt="Signature dish">
+      <div class="intro-image-badge">
+        <span class="year">2008</span>
+        <span class="est">Est.</span>
+      </div>
+    </div>
+    <div class="intro-text reveal">
+      <span class="section-eyebrow">Our Philosophy</span>
+      <h2 class="section-title">Cuisine with<br>a soul</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">At Saffron Table, every dish is a conversation between heritage and innovation. We source the finest seasonal ingredients and weave them into plates that tell stories of tradition, wanderlust, and craft.</p>
+      <div class="intro-stats">
+        <div class="stat-item"><div class="num">16+</div><div class="label">Years of Excellence</div></div>
+        <div class="stat-item"><div class="num">3</div><div class="label">Michelin Stars</div></div>
+        <div class="stat-item"><div class="num">48</div><div class="label">Signature Recipes</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DISHES -->
+<section id="featured">
+  <div class="dishes-header reveal">
+    <span class="section-eyebrow">From Our Kitchen</span>
+    <h2 class="section-title">Chef's Signatures</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">A selection of our most beloved creations, crafted with ingredients that travel the world to reach your table.</p>
+  </div>
+  <div class="dishes-grid">
+    <div class="dish-card reveal">
+      <div class="dish-card-img">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600" alt="Saffron Risotto">
+        <span class="dish-tag">Signature</span>
+      </div>
+      <div class="dish-card-body">
+        <h3>Saffron Risotto</h3>
+        <p>Arborio rice slow-cooked in aged parmesan broth, crowned with Kashmiri saffron foam and truffle oil.</p>
+        <div class="dish-card-footer">
+          <span class="dish-price">₹1,850</span>
+          <a href="#menu" class="dish-more">View Menu →</a>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card reveal">
+      <div class="dish-card-img">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" alt="Lamb Rack">
+        <span class="dish-tag">Chef's Pick</span>
+      </div>
+      <div class="dish-card-body">
+        <h3>Spiced Lamb Rack</h3>
+        <p>Herb-crusted New Zealand lamb with a pomegranate glaze, served alongside roasted root vegetables.</p>
+        <div class="dish-card-footer">
+          <span class="dish-price">₹3,200</span>
+          <a href="#menu" class="dish-more">View Menu →</a>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card reveal">
+      <div class="dish-card-img">
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600" alt="Gold Dessert">
+        <span class="dish-tag">Dessert</span>
+      </div>
+      <div class="dish-card-body">
+        <h3>24K Gold Kulfi</h3>
+        <p>Traditional Indian kulfi elevated with pistachio praline and edible 24-karat gold leaf.</p>
+        <div class="dish-card-footer">
+          <span class="dish-price">₹780</span>
+          <a href="#menu" class="dish-more">View Menu →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <span class="section-eyebrow">Guest Experiences</span>
+    <h2 class="section-title">What Our Guests Say</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"A transcendent dining experience. The saffron risotto alone is worth the trip — layers of flavor that linger long after the meal ends."</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="Priya S.">
+        <div class="reviewer-info"><div class="name">Priya Sharma</div><div class="date">February 2025</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Impeccable service, breathtaking ambience, and food that reads like poetry. Saffron Table is in a class entirely its own."</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" alt="Arjun M.">
+        <div class="reviewer-info"><div class="name">Arjun Mehta</div><div class="date">January 2025</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"We celebrated our anniversary here and it exceeded every expectation. The tasting menu is an extraordinary journey through flavour and culture."</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Anika R.">
+        <div class="reviewer-info"><div class="name">Anika Rathore</div><div class="date">December 2024</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div id="cta-banner">
+  <div class="cta-content reveal">
+    <span class="section-eyebrow" style="color:var(--gold-light)">Secure Your Evening</span>
+    <h2 class="section-title" style="color:var(--white)">Reserve Your<br><em>Table Tonight</em></h2>
+    <div class="divider" style="margin:24px auto"></div>
+    <p class="section-subtitle" style="color:rgba(253,250,245,0.55);margin:0 auto 48px">We accept a limited number of reservations each evening to ensure every guest receives our full attention.</p>
+    <a href="#reservation" class="btn-primary">Book a Table</a>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <span class="section-eyebrow">Crafted with Intention</span>
+    <h2 class="section-title">Our Menu</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Seasonal ingredients, timeless techniques, and the irreplaceable touch of a great kitchen.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="switchTab('starters', this)">Starters</button>
+    <button class="menu-tab" onclick="switchTab('mains', this)">Main Course</button>
+    <button class="menu-tab" onclick="switchTab('desserts', this)">Desserts</button>
+    <button class="menu-tab" onclick="switchTab('drinks', this)">Drinks</button>
+  </div>
+
+  <div id="starters" class="menu-section active">
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1607532941433-304659e8198a?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Saffron Scallops</div>
+        <div class="menu-item-desc">Pan-seared king scallops with cauliflower purée, saffron beurre blanc and micro herbs</div>
+        <div class="menu-item-dietary"><span class="badge-s">Seafood</span></div>
+      </div>
+      <div class="menu-item-price">₹1,200</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1600335895229-6e75511892c8?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Heirloom Tomato Tart</div>
+        <div class="menu-item-desc">Slow-roasted heirloom tomatoes on sourdough pastry with burrata and aged balsamic</div>
+        <div class="menu-item-dietary"><span class="badge-v">Veg</span></div>
+      </div>
+      <div class="menu-item-price">₹850</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Duck Liver Parfait</div>
+        <div class="menu-item-desc">Silky duck liver with Madeira jelly, pickled shallots, and toasted brioche</div>
+      </div>
+      <div class="menu-item-price">₹1,100</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1534482421-64566f976cfa?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Smoked Beet Carpaccio</div>
+        <div class="menu-item-desc">Thinly sliced smoked beetroot, whipped goat cheese, candied walnuts and truffle honey</div>
+        <div class="menu-item-dietary"><span class="badge-v">Veg</span></div>
+      </div>
+      <div class="menu-item-price">₹780</div>
+    </div>
+  </div>
+
+  <div id="mains" class="menu-section">
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Spiced Lamb Rack</div>
+        <div class="menu-item-desc">Herb-crusted New Zealand lamb, pomegranate glaze, roasted root vegetables</div>
+        <div class="menu-item-dietary"><span class="badge-s">Signature</span></div>
+      </div>
+      <div class="menu-item-price">₹3,200</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Saffron Risotto</div>
+        <div class="menu-item-desc">Aged parmesan, Kashmiri saffron foam, truffle oil, crispy sage</div>
+        <div class="menu-item-dietary"><span class="badge-v">Veg</span></div>
+      </div>
+      <div class="menu-item-price">₹1,850</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Wild Sea Bass</div>
+        <div class="menu-item-desc">Pan-roasted sea bass, fennel confit, saffron velouté, caperberry salsa</div>
+        <div class="menu-item-dietary"><span class="badge-s">Seafood</span></div>
+      </div>
+      <div class="menu-item-price">₹2,600</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Truffle Gnocchi</div>
+        <div class="menu-item-desc">Hand-rolled potato gnocchi with black truffle cream, roasted mushrooms, aged pecorino</div>
+        <div class="menu-item-dietary"><span class="badge-v">Veg</span></div>
+      </div>
+      <div class="menu-item-price">₹1,650</div>
+    </div>
+  </div>
+
+  <div id="desserts" class="menu-section">
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">24K Gold Kulfi</div>
+        <div class="menu-item-desc">Pistachio kulfi, rose petal jam, edible 24-karat gold leaf</div>
+        <div class="menu-item-dietary"><span class="badge-v">Veg</span></div>
+      </div>
+      <div class="menu-item-price">₹780</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Dark Chocolate Tart</div>
+        <div class="menu-item-desc">70% Valrhona ganache, salted caramel, crystallised hazelnuts, vanilla crème fraîche</div>
+        <div class="menu-item-dietary"><span class="badge-v">Veg</span></div>
+      </div>
+      <div class="menu-item-price">₹680</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1488900128323-21503983a07e?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Mango Panna Cotta</div>
+        <div class="menu-item-desc">Alphonso mango layer, vanilla panna cotta, saffron tuile, candied pistachios</div>
+        <div class="menu-item-dietary"><span class="badge-v">Veg</span></div>
+      </div>
+      <div class="menu-item-price">₹620</div>
+    </div>
+  </div>
+
+  <div id="drinks" class="menu-section">
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Golden Hour</div>
+        <div class="menu-item-desc">Tequila reposado, passion fruit, turmeric honey, smoked salt rim</div>
+      </div>
+      <div class="menu-item-price">₹950</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Saffron Martini</div>
+        <div class="menu-item-desc">Belvedere vodka infused with saffron, lychee liqueur, elderflower tonic</div>
+        <div class="menu-item-dietary"><span class="badge-s">Signature</span></div>
+      </div>
+      <div class="menu-item-price">₹1,100</div>
+    </div>
+    <div class="menu-item">
+      <img class="menu-item-img" src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=200" alt="">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Rose & Cardamom Lemonade</div>
+        <div class="menu-item-desc">House-pressed lemon, rose syrup, cardamom bitters, sparkling water</div>
+        <div class="menu-item-dietary"><span class="badge-v">Virgin</span></div>
+      </div>
+      <div class="menu-item-price">₹380</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-story">
+    <div class="reveal">
+      <span class="section-eyebrow">Our Story</span>
+      <h2 class="section-title">Born from a<br>love of spice</h2>
+      <div class="divider"></div>
+      <p style="color:var(--text-light);line-height:1.9;font-size:0.95rem;margin-bottom:20px">Saffron Table was founded in 2008 by Chef Aryan Kapoor with a single vision: to honour India's extraordinary culinary heritage while embracing the world's finest techniques and ingredients.</p>
+      <p style="color:var(--text-light);line-height:1.9;font-size:0.95rem;margin-bottom:20px">What began as an intimate 24-seat dining room in Bandra has grown into Mumbai's most celebrated fine dining destination, earning three Michelin stars and countless accolades — yet never losing the warmth and soul of its origins.</p>
+      <p style="color:var(--text-light);line-height:1.9;font-size:0.95rem">Today, Saffron Table seats 62 guests in a space that weaves hand-cut marble, warm teak, and ambient candlelight into an atmosphere of unhurried luxury.</p>
+    </div>
+    <div class="reveal">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900" alt="Restaurant interior">
+    </div>
+  </div>
+</section>
+
+<!-- CHEF -->
+<div class="chef-section">
+  <div class="chef-grid">
+    <img class="chef-photo reveal" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600" alt="Chef Aryan Kapoor">
+    <div class="chef-text reveal">
+      <span class="section-eyebrow">Meet the Visionary</span>
+      <h2 class="section-title">Chef Aryan<br>Kapoor</h2>
+      <div class="divider"></div>
+      <p>Trained at the Institut Paul Bocuse in Lyon and mentored under two Michelin-starred chefs in Tokyo and Copenhagen, Chef Aryan returned to Mumbai with a singular mission: to create food that speaks in every language while whispering in the mother tongue of Indian spice.</p>
+      <p>His cooking philosophy is built on three pillars: exceptional sourcing, rigorous technique, and the courage to be vulnerable — to let a dish be imperfect, human, alive.</p>
+      <div class="chef-signature">Aryan Kapoor</div>
+    </div>
+  </div>
+</div>
+
+<!-- INTERIOR IMAGES -->
+<div style="overflow:hidden">
+  <div class="interior-grid">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600" alt="Interior 1">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Food">
+    <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600" alt="Interior 3">
+    <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600" alt="Interior 4">
+  </div>
+</div>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="res-wrap">
+    <div class="res-header reveal">
+      <span class="section-eyebrow" style="color:var(--gold-light)">Book Your Evening</span>
+      <h2 class="section-title" style="color:var(--white)">Reserve a Table</h2>
+      <div class="divider" style="margin:20px auto"></div>
+      <p class="section-subtitle" style="color:rgba(253,250,245,0.5);max-width:480px;margin:0 auto">We look forward to welcoming you. For parties of 8 or more, please call us directly.</p>
+    </div>
+    <form class="res-form reveal" onsubmit="handleReservation(event)">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Priya Sharma" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 98765 43210" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="priya@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Number of Guests</label>
+        <select>
+          <option>1 Guest</option>
+          <option selected>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4 Guests</option>
+          <option>5 Guests</option>
+          <option>6 Guests</option>
+          <option>7 Guests</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" required>
+      </div>
+      <div class="form-group">
+        <label>Preferred Time</label>
+        <select>
+          <option>7:00 PM</option>
+          <option>7:30 PM</option>
+          <option>8:00 PM</option>
+          <option>8:30 PM</option>
+          <option>9:00 PM</option>
+          <option>9:30 PM</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Special Requests</label>
+        <textarea placeholder="Dietary requirements, celebrations, seating preferences..."></textarea>
+      </div>
+      <div class="form-submit">
+        <button type="submit">Confirm Reservation</button>
+      </div>
+    </form>
+    <div id="res-success" style="display:none;text-align:center;padding:48px 0;">
+      <div style="font-size:2rem;color:var(--gold);margin-bottom:16px">✓</div>
+      <h3 style="color:var(--white);font-size:1.8rem;margin-bottom:12px">Reservation Confirmed</h3>
+      <p style="color:rgba(253,250,245,0.5);font-size:0.9rem">We'll send a confirmation to your email shortly. We look forward to welcoming you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <span class="section-eyebrow">Through the Lens</span>
+    <h2 class="section-title">A Visual Journey</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item tall reveal"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Gallery 1"></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600" alt="Gallery 2"></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600" alt="Gallery 3"></div>
+    <div class="gallery-item tall reveal"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600" alt="Gallery 4"></div>
+    <div class="gallery-item wide reveal"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900" alt="Gallery 5"></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" alt="Gallery 6"></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="Gallery 7"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <span class="section-eyebrow">Find Us</span>
+      <h2 class="section-title">Visit Saffron Table</h2>
+      <div class="divider"></div>
+      <div class="contact-detail">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-detail-text">
+          <strong>Address</strong>
+          <p>14 Linking Road, Bandra West<br>Mumbai, Maharashtra 400050</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <div class="contact-detail-text">
+          <strong>Reservations</strong>
+          <p>+91 22 2640 5500<br>reservations@saffrontable.in</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div class="contact-detail-text">
+          <strong>Opening Hours</strong>
+          <div class="hours-grid">
+            <span>Mon – Thu</span><strong>7:00 PM – 11:00 PM</strong>
+            <span>Fri – Sat</span><strong>6:30 PM – 11:30 PM</strong>
+            <span>Sunday</span><strong>7:00 PM – 10:30 PM</strong>
+            <span>Lunch (Sat)</span><strong>12:30 PM – 3:00 PM</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.3963!2d72.8347!3d19.0595!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9c676018b43%3A0x75f29a4205098f99!2sBandra%20West%2C%20Mumbai!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Saffron <span>Table</span></span>
+      <p>Mumbai's most celebrated fine dining destination, where heritage and innovation share the same plate.</p>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-tripadvisor"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reserve</h4>
+      <ul>
+        <li><a href="#reservation">Book a Table</a></li>
+        <li><a href="#reservation">Private Dining</a></li>
+        <li><a href="#reservation">Events & Parties</a></li>
+        <li><a href="#reservation">Gift Vouchers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p style="font-size:0.83rem;color:rgba(253,250,245,0.4);line-height:1.7;margin-bottom:16px">Seasonal menus, curated events, and exclusive invitations delivered to your inbox.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="your@email.com">
+        <button type="button"><i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Saffron Table. All rights reserved.</p>
+    <p>Designed with care in Mumbai, India</p>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a href="#reservation" class="float-reserve">Reserve Table</a>
+<a href="https://wa.me/912226405500" class="float-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // Sticky nav
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  function toggleMenu() {
+    document.getElementById('navOverlay').classList.toggle('open');
+  }
+
+  // Menu tabs
+  function switchTab(tab, el) {
+    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(tab).classList.add('active');
+    el.classList.add('active');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Reservation form
+  function handleReservation(e) {
+    e.preventDefault();
+    document.querySelector('.res-form').style.display = 'none';
+    document.getElementById('res-success').style.display = 'block';
+    setTimeout(() => {
+      document.querySelector('.res-form').style.display = 'grid';
+      document.querySelector('.res-form').reset();
+      document.getElementById('res-success').style.display = 'none';
+    }, 5000);
+  }
+</script>
+</body>
+</html>
